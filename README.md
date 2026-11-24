@@ -7,8 +7,13 @@ In this project, I use quantum circuits and utillize their randomness in output 
 
 ![image](assets/screenshot(1).webp)
 
+
 The passwords are great since they are a bunch of random characters combined together, it is nearly impossible for a potential intruder to guess. On top of that, Chrome saves the password in the user's Google account, so the user won't have to remember it off the top of their head. However, as you can see in the image above, the generated passwords are completely incoherent. The attacker won't be able to understand your password, but neither would you! The passwords are just a bunch of random characters combined together with no meaning. This is what made me think, since I can create and simulate randomness with quantum circuits in Python through `qiskit`, what if I were to recreate the visually bizarre passwords that Google generates for its users?
 
 The premise of my program is simple, when the program runs, it outputs a password to the user that is around 12 to 15 characters in length, that's it.
 
 **Image of the Project Being Ran in Command Prompt:**
+![image](assets/screenshot(2).png)
+
+
+However, while the users sees something pretty basic happening on the surface, under the hood, there are a lot of interesting parts moving around.
