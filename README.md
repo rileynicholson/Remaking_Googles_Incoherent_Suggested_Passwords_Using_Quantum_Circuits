@@ -4,7 +4,8 @@ Recently, I have been interested in building and simulating quantum circuits usi
 In this project, I use quantum circuits and utillize their randomness in output to recreate Google's suggested password generator. You may have personally ran into Google's suggested password generator when creating an account on a website in Google Chrome before.
 
 **Image of Google's Suggested Password Generator:**
-![image](https://media.wired.com/photos/5e2223c7f3ee500008b0dc5a/master/w_1600%2Cc_limit/Security_02-suggest.jpg)
+
+![image](assets/screenshot(1).webp)
 
 The passwords are great since they are a bunch of random characters combined together, it is nearly impossible for a potential intruder to guess. On top of that, Chrome saves the password in the user's Google account, so the user won't have to remember it off the top of their head. However, as you can see in the image above, the generated passwords are completely incoherent. The attacker won't be able to understand your password, but neither would you! The passwords are just a bunch of random characters combined together with no meaning. This is what made me think, since I can create and simulate randomness with quantum circuits in Python through `qiskit`, what if I were to recreate the visually bizarre passwords that Google generates for its users?
 
