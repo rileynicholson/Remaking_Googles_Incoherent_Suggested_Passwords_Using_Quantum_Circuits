@@ -43,13 +43,16 @@ This is where the program starts to metaphorically dip its toes into complexity.
 
 This drawing may look strange or complicated to most of you, but I will break the image down as best I can to make every moving part in this circuit understandable.
 
+
 **"What does this drawing represent?"**
 
 -This is an accurate drawing of the 5-qubit quantum circuit that determines the length of the password that is displayed to the user.
 
+
 **"What is the purpose of using a circuit?"**
 
 -The purpose of using this circuit is to get a randomized length for the password. Using a quantum circuit here is no different from using `import random` and the `random` library in functionality.
+
 
 **What is a Qubit?**
 
