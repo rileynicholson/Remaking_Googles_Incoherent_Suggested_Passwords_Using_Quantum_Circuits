@@ -12,8 +12,11 @@ The passwords are great since they are a bunch of random characters combined tog
 
 The premise of my program is simple, when the program runs, it outputs a password to the user that is around 12 to 15 characters in length, that's it.
 
-**Image of the Project Being Ran in Command Prompt:**
+**Image of My Project Being Ran in Command Prompt:**
 ![image](assets/screenshot(2).png)
 
 
-However, while the users sees something pretty basic happening on the surface, under the hood, there are a lot of interesting parts moving around.
+However, while the user sees something simple happening on the surface with the output, under the hood, there are a lot of interesting parts moving around.
+
+# How the Program Works
+I feel like this section should be included since this Python project is not like most, especially with the inclusion of `qiskit` quantum circuits. I feel like some explanation should be mandatory for people to understand how the program works.
