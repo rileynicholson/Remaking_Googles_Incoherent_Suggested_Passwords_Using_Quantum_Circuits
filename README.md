@@ -29,32 +29,55 @@ I feel like this section should be included since this Python project is not lik
 
 ![image](assets/screenshot(5).png)
 
-It seems like a lot, and there might be some terms used you are not familiar with, which is completely fine. My goal by the end of this section is explaining the functionality behind each step to the point where you understand what is going on in the code.
+It seems like a lot, and there might be some terms used you are not familiar with, which is completely fine. My goal by the end of this section is to explain the functionality behind each step to the point where you understand what is going on in the code.
 
 ## Step 1: The Program Starts
-Regular Python procedures happen during this stage. The Python file makes sure that it is being directly ran, variables that will become useful later in the program are declared, nothing super confusing (yet).
+Regular Python procedures happen during this stage. The Python file makes sure that it is being directly ran, variables that will become useful later in the program are declared, nothing confusing (yet).
 
-## Step 2: Password Length (12 to 15 Characters) is Determined with 5-Qubit QC
-This is where the program starts to metaphorically dip its toes into complexity. A auantum circuit is created, the circuit is simulated, a binary string comes out of it, the binary is converted into a regular number, and the regular number is used. That is a summary of what happens at this stage. In addition, the program also checks to make sure that the value is within the range of 12 to 15. Now, let's dig deeper.
+## Step 2: Password Length (12 to 15 Characters) is Determined with 5-Qubit Quantum Circuit
+This is where the program starts to metaphorically dip its toes into quantum computing concepts. A quantum circuit is created, the circuit is simulated once, a binary string comes out of it, the binary is converted into a regular number, and the regular number is used as the length of the password. That is a summary of what happens at this stage. In addition, the program also checks to make sure that the value is within the range of 12 to 15. If the value is not within the range of 12 to 15, then this step will repeat itself until a value falls within the range. The circuit will be re-executed, then re-evaluated. Now, let's dig deeper.
 
 **Drawing of the 5-Qubit Quantum Circuit:**
 
 ![image](assets/screenshot(4).png)
 
-This drawing may look strange or complicated to most of you, but I will break the image down as best I can to make every moving part in this circuit understandable.
-
+This drawing may look strange or complicated to most of you, but I will break the image down as best I can to make every moving part in this circuit understandable. I will also reassure you that if you can understand what is going on at this particular stage of the program, then you will understand other quantum concepts that happen in the program moving forward.
 
 **"What does this drawing represent?"**
 
 -This is an accurate drawing of the 5-qubit quantum circuit that determines the length of the password that is displayed to the user.
 
+**"What is the purpose of using this circuit in relation to the overall program?"**
 
-**"What is the purpose of using a circuit?"**
+-The purpose of using this circuit is to get a randomized length for the password. The circuit outputs a series of random 0's and 1's, as a single 5-digit binary string (I.E. 01100), then that binary string is translated into a regular number (I.E. 01100 -> 12). Using a quantum circuit for this instance is no different from using `import random` in functionality.
 
--The purpose of using this circuit is to get a randomized length for the password. Using a quantum circuit here is no different from using `import random` and the `random` library in functionality.
+**"What is a Qubit?"**
 
+-In order to understand what a qubit is, I feel like it is important to understand, or at least review, what a classical bit is. A bit, or binary digit, is the foundational building block of modern computers. It represents one of two values, 0 or 1. The closest real world explanation to a bit is a light switch. A light switch is either turned on (1) or turned off (0). A qubit is just like a bit, it is the foundational building block of modern quantum computers. It can represent 0 or 1, but the major difference is unlike a classical bit, a qubit can represent both 0 and 1 simultaneously. Without getting too complicated, this represents the quantum mechanical concept of superposition. Don't worry about superposition for now, we will get to that concept later. For now, just know that qubits are the foundation for quantum computing.
 
-**What is a Qubit?**
+**"What do the q_0..q_4, the 'H', the 'M', and the 'c: 5/' mean? What do they represent?"**
 
--In order to understand what a qubit is, I feel like it is important to understand, or at the very least review, what a classical bit is. A bit, or binary digit, is the foundational building block of modern computers. It represents one of two values, 0 or 1. The closest real world explanation to a bit is a light switch. A light switch is either turned on (1) or turned off (0). A qubit is just like a bit, it is the foundational building block of modern quantum computers. It can represent 0 or 1, but the major difference is unlike a classical bit, a qubit can represent both 0 and 1 simultaneously. Without getting too complicated, this represents the quantum mechanical concept of superposition. Don't worry about superposition for now, we will get to that concept later. For now, just know that qubits are the foundation for quantum computing.
+-On the left side, the values ranging from q_0 to q_4 represent each of the 5 qubits in this 5-qubit circuit. It is also important to understand that the "q_" values are completely different from the "c: 5/". I will explain what "c: 5/" represents later in this answer.
 
+-The 'H' represents a Hadamard gate. In Quantum terms, a Hadamard gate puts a qubit into a state of equal superposition. In regular terms, a qubit is essentially put into a randomized 50/50 state of either 0 or 1. We do not know if the qubit is 0 or 1 for certain, unless we specifically measure the qubit, then we will find out what its state really is. Think of it like a coin flip. When a coin is in the air, we do not know if it will be heads or tails, but when it lands, we will find out whether it is heads or tails.
+
+-The 'M' represents measurement. In Quantum terms, measurement collapses a qubit's superposition into a definite outcome. In regular terms, we find out what a qubit's state actually is, then we store the results.
+
+-The 'c: 5/' represents the classical register that stores the measurement results. Once the qubits are measured, their individual results are transfered into the register. The results are then combined into one binary string, and then the binary string is returned to the program.
+
+-If we put these concepts together, then when the circuit is executed, for each of the 5 digits in the 5-qubit circuit, either a 0 or 1 is generated, all smaller outcomes are combined into one 5-digit number, then that number is returned to the program.
+
+## Step 3: A 7-Qubit Quantum Circuit Generates a Binary String, Which is Later Converted to a Regular Number
+This step is really similar to the last step in functionality, but completely different in purpose. A quantum circuit is created, the circuit is simulated once, a binary string comes out of it, the binary is converted into a regular number, and then the regular number will be used in the next step to generate an individual character in the password. The program also validates that the generated number is within the range of 48 to 125. If the value is not in the given range, then this step will repeat itself until a value is within the range. If you understood what happened last step, then you will completely understand this step. The only difference between this step and the previous step is that the quantum circuit in this step works with a couple more qubits, that's it. Now, let's dig deeper.
+
+**Drawing of the 7-Qubit Quantum Circuit:**
+
+![image](assets/screenshot(3).png)
+
+If you looked at the quantum circuit in the previous section, you will notice that these circuits are pretty similar. The only difference with this circuit is the amount of qubits that are in the circuit. There were 5 qubits in the previous circuit, and there are 7 qubits in this circuit. Everything else is pretty identical. This section will assume that you already know about qubits, q_0..q_6, H, M, and c: 7/. If you are unfamiliar with any of these concepts, please review the previous section. 
+
+**"What does this drawing represent?"**
+
+-This is an accurate drawing of the 7-qubit quantum circuit that determines the value of an individual character that is displayed to the user. The quantum circuit generates a binary value that is then translated into an ASCII character. We will cover the ASCII character conversion in the next step, for now, in this step, we will focus on the quantum circuit that gives the program a value to work with.
+
+**"What is the purpose of using this circuit in relation to the overall program?"**
