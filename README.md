@@ -14,7 +14,7 @@ The passwords are great since they are a bunch of random characters combined tog
 The premise of my program is simple, when the program runs, it outputs a password to the user that is around 12 to 15 characters in length, that's it.
 
 
-**Image of My Project Being Ran in Command Prompt:**
+**Image of My Project Being Executed in Command Prompt:**
 
 ![image](assets/screenshot(2).png)
 
