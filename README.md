@@ -108,3 +108,33 @@ The step is pretty self-documented. The character returned in the previous step 
 The step is also pretty self-documented. Once the program has reached the maximum length of the password, the loop stops, and the password is displayed to the user. For example, if the program picked 12 characters as the password length, and the program just added a 12th character, then the password will be displayed to the user.
 
 # How to Run the Program
+
+## Prerequisites
+- **Git:** Required to clone the repository onto your computer. Can be downloaded from https://git-scm.com/install/windows.
+- **Python:** Required to run the project. I used Python 3 for this project.
+- **Qiskit and Qiskit_Aer Libraries:** These libraries are used in the project and are required for the project to compile. You can run this command in your command prompt to download the libraries:
+```bash
+pip install qiskit qiskit-aer
+```
+
+## Instructions
+1. **Navigate to your command prompt, then clone the repository onto your computer.**
+```bash
+git clone https://github.com/rileynicholson/Remaking_Googles_Incoherent_Suggested_Passwords_Using_Quantum_Circuits.git
+```
+2. **`cd` to the project.** 
+```bash
+COMMAND HERE    
+```
+3. **Run the project in either an IDE or command prompt.**
+```bash
+python main.py
+```
+&emsp; If the command does not work, try
+```bash
+python3 main.py
+```
+
+# Future Improvements to This Project
+- The project is completed for the most part. If you noticed the commit count, the vast majority of the commits have been toward this `README.md`.
+    - If I make any changes, it will most likely be smaller tweaks to the source code and the `README.md`.
