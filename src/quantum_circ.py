@@ -35,14 +35,14 @@ def initialize_lengthCircuit() -> QuantumCircuit:
         
     return lengthCircuit
 
-def use_circuit(qc: QuantumCircuit) -> int:
-    """Simulates the 7-qubit quantum circuit to determine a decimal value for the ASCII conversion.
+def use_circuit(qc: QuantumCircuit) -> dict[str, str]:
+    """Simulates the given quantum circuit once to get a binary string.
 
     Args:
         qc: The quantum circuit the function will simulate.
 
     Returns:
-        A single 7-bit binary string.
+        A single binary string.
     """
     
     simulator = AerSimulator()
