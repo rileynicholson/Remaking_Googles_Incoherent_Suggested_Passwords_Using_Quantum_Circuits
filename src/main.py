@@ -10,7 +10,7 @@ def run() -> None:
     lengthCircuit = initialize_lengthCircuit()
     
     while True:
-        randomLoop = int(next(iter(use_loop_circuit(lengthCircuit))), 2)
+        randomLoop = int(next(iter(use_circuit(lengthCircuit))), 2)
 
         if (randomLoop >= 12 and randomLoop <= 15):
             break

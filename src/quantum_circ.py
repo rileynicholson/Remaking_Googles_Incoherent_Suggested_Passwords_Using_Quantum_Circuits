@@ -38,21 +38,13 @@ def initialize_lengthCircuit() -> QuantumCircuit:
 def use_circuit(qc: QuantumCircuit) -> int:
     """Simulates the 7-qubit quantum circuit to determine a decimal value for the ASCII conversion.
 
+    Args:
+        qc: The quantum circuit the function will simulate.
+
     Returns:
         A single 7-bit binary string.
     """
     
-    simulator = AerSimulator()
-    job = simulator.run(qc, shots=1)
-    return job.result().get_counts()
-
-def use_loop_circuit(qc: QuantumCircuit) -> int:
-    """Simulates the 5-qubit quantum circuit to determine a decimal value for the password length.
-
-    Returns:
-        A single 5-bit binary string.
-    """
-
     simulator = AerSimulator()
     job = simulator.run(qc, shots=1)
     return job.result().get_counts()
