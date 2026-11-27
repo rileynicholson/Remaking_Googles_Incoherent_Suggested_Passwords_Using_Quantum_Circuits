@@ -1,27 +1,41 @@
 from qiskit import QuantumCircuit
 from qiskit_aer import AerSimulator
 
-# 7-qubit quantum circuit for generating random ASCII values for the password.
-# Constructed once to avoid unnecessary circuit initialization.
-charCircuit = QuantumCircuit(7, 7)
+def initialize_charCircuit() -> QuantumCircuit:
+    """Initializes the 7-qubit character-generation circuit.
+    
+    Returns:
+        The 7-qubit character-generation circuit.
+    """
+    
+    charCircuit = QuantumCircuit(7, 7)
+    
+    for i in range(7):
+        charCircuit.h(i)
+        
+    for i in range(7):
+        charCircuit.measure(i, i)
+        
+    return charCircuit
 
-for i in range(7):
-    charCircuit.h(i)
+def initialize_lengthCircuit() -> QuantumCircuit:
+    """Initializes the 5-qubit password length-generation circuit.
+    
+    Returns:
+        The 5-qubit password length-generation circuit.
+    """
+    
+    lengthCircuit = QuantumCircuit(5, 5)
+    
+    for i in range(5):
+        lengthCircuit.h(i)
+        
+    for i in range(5):
+        lengthCircuit.measure(i, i)
+        
+    return lengthCircuit
 
-for i in range(7):
-    charCircuit.measure(i, i)
-
-# 5-qubit quantum circuit for generating random lengths for the password.
-# Constructed once to avoid unnescessary circuit initialization.
-lengthCircuit = QuantumCircuit(5, 5)
-
-for i in range(5):
-    lengthCircuit.h(i)
-
-for i in range(5):
-    lengthCircuit.measure(i, i)
-
-def use_circuit() -> int:
+def use_circuit(qc: QuantumCircuit) -> int:
     """Simulates the 7-qubit quantum circuit to determine a decimal value for the ASCII conversion.
 
     Returns:
@@ -29,10 +43,10 @@ def use_circuit() -> int:
     """
     
     simulator = AerSimulator()
-    job = simulator.run(charCircuit, shots=1)
+    job = simulator.run(qc, shots=1)
     return job.result().get_counts()
 
-def use_loop_circuit() -> int:
+def use_loop_circuit(qc: QuantumCircuit) -> int:
     """Simulates the 5-qubit quantum circuit to determine a decimal value for the password length.
 
     Returns:
@@ -40,5 +54,5 @@ def use_loop_circuit() -> int:
     """
 
     simulator = AerSimulator()
-    job = simulator.run(lengthCircuit, shots=1)
+    job = simulator.run(qc, shots=1)
     return job.result().get_counts()
