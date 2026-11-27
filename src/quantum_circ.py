@@ -21,7 +21,7 @@ def use_circuit() -> int:
     return job.result().get_counts()
 
 def use_loop_circuit() -> int:
-    """Creates and simulates a 5-qubit quantum circuit to determine a decimal value for the password length
+    """Creates and simulates a 5-qubit quantum circuit to determine a decimal value for the password length.
 
     Returns:
         A single 5-bit binary string.

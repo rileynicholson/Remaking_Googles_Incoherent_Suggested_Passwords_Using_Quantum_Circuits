@@ -28,5 +28,5 @@ def run() -> None:
     
 
 if __name__ == "__main__":
-    """Comfirms that the file is directly ran."""
+    """Confirms that the file is directly ran."""
     run()
