@@ -49,7 +49,7 @@ This drawing may look strange or complicated to most of you, but I will break th
 
 **"What is the purpose of using this circuit in relation to the overall program?"**
 
--The purpose of using this circuit is to get a randomized length for the password. The circuit outputs a series of random 0's and 1's, as a single 5-digit binary string (I.E. 01100), then that binary string is translated into a regular number (I.E. 01100 -> 12). Using a quantum circuit for this instance is no different from using `import random` in functionality.
+-The purpose of using this circuit is to get a randomized length between 1 to 31 (with values ranging only from 12 to 15 being valid) for the password. The circuit outputs a series of random 0's and 1's, as a single 5-digit binary string (I.E. 01100), then that binary string is translated into a regular number (I.E. 01100 -> 12). Using a quantum circuit for this instance is no different from using `import random` in functionality.
 
 **"What is a Qubit?"**
 
@@ -68,7 +68,7 @@ This drawing may look strange or complicated to most of you, but I will break th
 -If we put these concepts together, then when the circuit is executed, for each of the 5 digits in the 5-qubit circuit, either a 0 or 1 is generated, all smaller outcomes are combined into one 5-digit number, then that number is returned to the program.
 
 ## Step 3: A 7-Qubit Quantum Circuit Generates a Binary String, Which is Later Converted to a Regular Number
-This step is really similar to the last step in functionality, but completely different in purpose. A quantum circuit is created, the circuit is simulated once, a binary string comes out of it, the binary is converted into a regular number, and then the regular number will be used in the next step to generate an individual character in the password. The program also validates that the generated number is within the range of 48 to 125. If the value is not in the given range, then this step will repeat itself until a value is within the range. If you understood what happened last step, then you will completely understand this step. The only difference between this step and the previous step is that the quantum circuit in this step works with a couple more qubits, that's it. Now, let's dig deeper.
+This step is really similar to the previous step in functionality, but completely different in purpose. A quantum circuit is created, the circuit is simulated once, a binary string comes out of it, the binary is converted into a regular number, and then the regular number will be used in the next step to generate an individual character in the password. The program also validates that the generated number is within the range of 48 to 125. If the value is not in the given range, then this step will repeat itself until a value is within the range. If you understood what happened last step, then you will completely understand this step. The only difference between this step and the previous step is that the quantum circuit in this step works with a couple more qubits, that's it. Now, let's dig deeper.
 
 **Drawing of the 7-Qubit Quantum Circuit:**
 
@@ -78,6 +78,33 @@ If you looked at the quantum circuit in the previous section, you will notice th
 
 **"What does this drawing represent?"**
 
--This is an accurate drawing of the 7-qubit quantum circuit that determines the value of an individual character that is displayed to the user. The quantum circuit generates a binary value that is then translated into an ASCII character. We will cover the ASCII character conversion in the next step, for now, in this step, we will focus on the quantum circuit that gives the program a value to work with.
+-This is an accurate drawing of the 7-qubit quantum circuit that determines the value of an individual character that is displayed to the user. The quantum circuit generates a binary value that is then translated into an ASCII character. We will cover the ASCII character conversion in the next step, for now, in this step, we will focus on the quantum circuit that gives the program a value to work with, and then the binary conversion.
 
 **"What is the purpose of using this circuit in relation to the overall program?"**
+
+-The purpose of using this circuit is to get a randomized binary value between 1 to 127 (with values ranging only from 48 to 125 being valid), convert the binary value to a regular number, and then take the regular number and translate it into an ASCII character to put in the password. For example, let's say the quantum circuit generates the value of 1100100. The binary value will be translated into a regular number, which would be 100. Then, the program would take the value of 100 and convert it into a ASCII character, and the process will be covered in the next step.
+
+## Step 4: The Regular Number is Converted to an ASCII Character
+The program takes a break from the quantum circuits in this step. The regular number produced from the previous step is converted into an ASCII character using Python's built in `chr()` function.
+
+**Picture of the ASCII Table:**
+
+![image](assets/ascii_table.png)
+
+If you are unfamiliar with ASCII, the table showing values 0 to 127 in ASCII are listed above.
+
+**"What is the purpose of using ASCII in relation to the overall program?"**
+
+-Google's suggested passwords use a variety of different types of characters. These characters can be anything from uppercase and lowercase letters to symbols like `}`, `[`, or `^`. I wanted to use ASCII specifically for this project because I knew ASCII covered many different kinds of characters, and that is exactly what I would need to utilize for something like Google's suggested passwords.
+
+**"Give an example on how this step would function when the program is running."**
+
+-Let's use the same example number that was used in the previous section. After the 7-qubit quantum circuit runs and the binary value is translated into a regular number, we get 100. Now, we need to translate this value into an ASCII character. The program would use the `char()` function to convert it into an ASCII character, and the character `d` should be returned.
+
+## Step 5: The Character is Added on to the Password, Steps 3 Through 5 Repeat
+The step is pretty self-documented. The character returned in the previous step is added on to the password that will be returned to the user. Now, for size of the password that the program determined in step 2, steps 3 through 5 will be looped as many times. For example, in other words, if the program decided to make the password 12 characters long, then steps 3 through 5 will repeat 12 times. If the length is 13 characters, then the steps will repeat 13, and so on, and so on.
+
+## Step 6: Once the Previously Determined Character Limit is Reached, the Password is Displayed
+The step is also pretty self-documented. Once the program has reached the maximum length of the password, the loop stops, and the password is displayed to the user. For example, if the program picked 12 characters as the password length, and the program just added a 12th character, then the password will be displayed to the user.
+
+# How to Run the Program
