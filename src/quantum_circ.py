@@ -1,48 +1,34 @@
 from qiskit import QuantumCircuit
 from qiskit_aer import AerSimulator
 
-def initialize_charCircuit() -> QuantumCircuit:
-    """Initializes the 7-qubit character-generation circuit.
+def initialize_circuit(n: int) -> QuantumCircuit:
+    """Initializes and creates the circuit.
+    
+    Args:
+        n: The number of qubits required for the circuit.
     
     Returns:
-        The 7-qubit character-generation circuit.
+        The newly created circuit.
     """
     
-    charCircuit = QuantumCircuit(7, 7)
+    circuit = QuantumCircuit(n, n)
     
-    for i in range(7):
-        charCircuit.h(i)
+    for i in range(n):
+        circuit.h(i)
         
-    for i in range(7):
-        charCircuit.measure(i, i)
+    for i in range(n):
+        circuit.measure(i, i)
         
-    return charCircuit
+    return circuit
 
-def initialize_lengthCircuit() -> QuantumCircuit:
-    """Initializes the 5-qubit password length-generation circuit.
-    
-    Returns:
-        The 5-qubit password length-generation circuit.
-    """
-    
-    lengthCircuit = QuantumCircuit(5, 5)
-    
-    for i in range(5):
-        lengthCircuit.h(i)
-        
-    for i in range(5):
-        lengthCircuit.measure(i, i)
-        
-    return lengthCircuit
-
-def use_circuit(qc: QuantumCircuit) -> dict[str, str]:
+def use_circuit(qc: QuantumCircuit) -> dict[str, int]:
     """Simulates the given quantum circuit once to get a binary string.
 
     Args:
         qc: The quantum circuit the function will simulate.
 
     Returns:
-        A single binary string.
+        A dictionary containing the binary string and the amount of times it was generated (which should be once).
     """
     
     simulator = AerSimulator()

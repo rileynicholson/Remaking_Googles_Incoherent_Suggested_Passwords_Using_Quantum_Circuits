@@ -7,7 +7,7 @@ def run() -> None:
     randomLoop = 0
 
     # Generates a random length for the password using a quantum circuit.
-    lengthCircuit = initialize_lengthCircuit()
+    lengthCircuit = initialize_circuit(5)
     
     while True:
         randomLoop = int(next(iter(use_circuit(lengthCircuit))), 2)
@@ -16,7 +16,7 @@ def run() -> None:
             break
 
     # Generates a bunch of random characters and combines them into one variable.
-    charCircuit = initialize_charCircuit()
+    charCircuit = initialize_circuit(7)
     
     while (totalValues < randomLoop):
         value = use_circuit(charCircuit)
