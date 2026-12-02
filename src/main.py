@@ -5,12 +5,15 @@ def run() -> None:
     totalValues = 0
     password = ""
     randomLoop = 0
+    
+    # Initializes the simulator for the quantum circuits.
+    simulator = initialize_simulator()
 
     # Generates a random length for the password using a quantum circuit.
     lengthCircuit = initialize_circuit(5)
     
     while True:
-        randomLoop = int(next(iter(use_circuit(lengthCircuit))), 2)
+        randomLoop = int(next(iter(use_circuit(lengthCircuit, simulator))), 2)
 
         if (randomLoop >= 12 and randomLoop <= 15):
             break
@@ -19,7 +22,7 @@ def run() -> None:
     charCircuit = initialize_circuit(7)
     
     while (totalValues < randomLoop):
-        value = use_circuit(charCircuit)
+        value = use_circuit(charCircuit, simulator)
         bitstring = next(iter(value))
         numeric = int(bitstring, 2)
 
