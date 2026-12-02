@@ -124,9 +124,13 @@ git clone https://github.com/rileynicholson/Remaking_Googles_Incoherent_Suggeste
 ```
 2. **`cd` to the project.** 
 ```bash
-COMMAND HERE    
+cd Remaking_Googles_Incoherent_Suggested_Passwords_Using_Quantum_Circuits    
 ```
-3. **Run the project in either an IDE or command prompt.**
+3. **`cd` to the `src` in the project.**
+```bash
+cd src
+```
+4. **Run the project in either an IDE or command prompt.**
 ```bash
 python main.py
 ```
