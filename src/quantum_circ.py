@@ -35,8 +35,7 @@ def initialize_simulator() -> AerSimulator:
         The simulator for the quantum circuits.
     """
     
-    simulator = AerSimulator()
-    return simulator
+    return AerSimulator()
 
 def use_circuit(qc: QuantumCircuit, simulator: AerSimulator) -> dict[str, int]:
     """Simulates the given quantum circuit once to get a binary string.
