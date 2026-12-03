@@ -14,7 +14,6 @@ def initialize_circuit(n: int) -> QuantumCircuit:
     Returns:
         The newly created circuit.
     """
-    
     circuit = QuantumCircuit(n, n)
     
     for i in range(n):
@@ -34,7 +33,6 @@ def initialize_simulator() -> AerSimulator:
     Returns:
         The simulator for the quantum circuits.
     """
-    
     return AerSimulator()
 
 def use_circuit(qc: QuantumCircuit, simulator: AerSimulator) -> dict[str, int]:
@@ -47,7 +45,5 @@ def use_circuit(qc: QuantumCircuit, simulator: AerSimulator) -> dict[str, int]:
     Returns:
         A dictionary containing the binary string and the amount of times it was generated (which should be once).
     """
-    
-    #simulator = AerSimulator()
     job = simulator.run(qc, shots=1)
     return job.result().get_counts()
