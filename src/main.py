@@ -27,9 +27,12 @@ def run() -> None:
         numeric = int(bitstring, 2)
         
         # Filters out restricted characters
-        if (50 <= numeric <= 122
+        if (33 <= numeric <= 122
+                and numeric not in range(38, 42)
+                and numeric not in range(44, 46)
                 and numeric not in range(59, 65)
                 and numeric not in range(91, 95)
+                and numeric != 34
                 and numeric != 96):
             charac = chr(numeric)
             password += charac
@@ -41,3 +44,4 @@ def run() -> None:
 if __name__ == "__main__":
     """Confirms that the file is directly ran."""
     run()
+
