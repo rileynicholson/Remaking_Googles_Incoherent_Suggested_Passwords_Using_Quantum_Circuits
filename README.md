@@ -70,7 +70,7 @@ This drawing may look strange or complicated to most of you, but I will break th
 ### **"Why do we add 12 after the circuit's execution?"**
 -This question is the elephant in the room. Why do we exactly add 12 after the circuit gets executed every single time? I made this answer to the question its own individual section within this step, but please, DO. NOT. BE. INTIMIDATED. The answer needs more explanation compared to the previous answers, but compared to the last couple concepts, the reasoning behind this design choice is easier to understand. All it needs is more explanation. Once you see the pattern, the reasoning will make sense.
 
--Originally, my design for this project had a 5-qubit circuit (arguably, it could have been a 4-qubit circuit) instead of a 2-qubit circuit for this step. The 5-qubit circuit was not different functionally from the 2-qubit circuit, it still had the same hadamard gates and measurements, it was just 5-qubits instead of 2-qubits, and no addition of 12 was required. With the help from one of my friends (thank you, Hope!), I was able to observe a pattern in the original 5-qubit circuit results that led me to turn the 5-qubit circuit into a 2-qubit circuit.
+-Originally, my design for this project had a 5-qubit circuit (arguably, it could have been a 4-qubit circuit) instead of a 2-qubit circuit for this step. The 5-qubit circuit was not different functionally from the 2-qubit circuit, it still had the same hadamard gates and measurements, it was just 5 qubits instead of 2 qubits, and no addition of 12 was required. With the help from one of my friends (thank you, Hope!), I was able to observe a pattern in the original 5-qubit circuit results that led me to turn the 5-qubit circuit into a 2-qubit circuit.
 
 **Drawing of Binary Conversions from 12 to 15:**
 
@@ -87,7 +87,7 @@ This step is really similar to the previous step in functionality, but completel
 
 ![image](assets/screenshot(3).png)
 
-If you looked at the quantum circuit in the previous section, you will notice that these circuits are pretty similar. The only difference with this circuit is the amount of qubits that are in the circuit. There were 5 qubits in the previous circuit, and there are 7 qubits in this circuit. Everything else is pretty identical. This section will assume that you already know about qubits, q_0..q_6, H, M, and c: 7/. If you are unfamiliar with any of these concepts, please review the previous section. 
+If you looked at the quantum circuit in the previous section, you will notice that these circuits are pretty similar. The only difference with this circuit is the amount of qubits that are in the circuit. There were 2 qubits in the previous circuit, and there are 7 qubits in this circuit. Everything else is pretty identical. This section will assume that you already know about qubits, q_0..q_6, H, M, and c: 7/. If you are unfamiliar with any of these concepts, please review the previous section. 
 
 **"What does this drawing represent?"**
 
