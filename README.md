@@ -73,6 +73,7 @@ This drawing may look strange or complicated to most of you, but I will break th
 -Originally, my design for this project had a 5-qubit circuit (arguably, it could have been a 4-qubit circuit) instead of a 2-qubit circuit for this step. The 5-qubit circuit was not different functionally from the 2-qubit circuit, it still had the same hadamard gates and measurements, it was just 5-qubits instead of 2-qubits, and no addition of 12 was required. With the help from one of my friends (thank you, Hope!), I was able to observe a pattern in the original 5-qubit circuit results that led me to turn the 5-qubit circuit into a 2-qubit circuit.
 
 **Drawing of Binary Conversions from 12 to 15:**
+
 ![image](assets/screenshot(6).png)
 
 -The image above shows the valid password lengths of 12 to 15 in binary. One pattern that I want you to notice, that I also illustrate in the image above, is the first three digits of each binary string. Every binary string in the image above starts with "011". If the binary strings that we are looking for will always start with "011", then there is no point in randomizing them. There is no point in having a 5-qubit circuit that randomizes every bit in a 5-bit binary string if the first three bits have to always be "011". Therefore, we have a 2-qubit circuit that randomizes the only 2-bits that need to change.
