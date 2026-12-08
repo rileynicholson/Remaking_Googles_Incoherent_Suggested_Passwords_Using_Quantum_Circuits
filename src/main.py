@@ -4,24 +4,19 @@ def run() -> None:
     """Runs the main program. Generates an accurate, incoherent Google suggested password."""
     totalValues = 0
     password = ""
-    randomLoop = 0
+    randomLength = 0
     
     # Initializes the simulator for the quantum circuits.
     simulator = initialize_simulator()
 
     # Generates a random length for the password using a quantum circuit.
     lengthCircuit = initialize_circuit(2)
-    
-    while True:
-        randomLoop = int(next(iter(use_circuit(lengthCircuit, simulator))), 2) + 12
-
-        if (randomLoop >= 12 and randomLoop <= 15):
-            break
+    randomLength = int(next(iter(use_circuit(lengthCircuit, simulator))), 2) + 12
 
     # Generates a bunch of randomized characters and combines them into one variable.
     charCircuit = initialize_circuit(7)
     
-    while (totalValues < randomLoop):
+    while (totalValues < randomLength):
         value = use_circuit(charCircuit, simulator)
         bitstring = next(iter(value))
         numeric = int(bitstring, 2)
