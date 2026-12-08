@@ -34,10 +34,10 @@ It seems like a lot, and there might be some terms used you are not familiar wit
 ## Step 1: The Program Starts
 Regular Python procedures happen during this stage. The Python file makes sure that it is being directly ran, variables that will become useful later in the program are declared, nothing confusing (yet).
 
-## Step 2: Password Length (12 to 15 Characters) is Determined with 5-Qubit Quantum Circuit
-This is where the program starts to metaphorically dip its toes into quantum computing concepts. A quantum circuit is created, the circuit is simulated once, a binary string comes out of it, the binary is converted into a regular number, and the regular number is used as the length of the password. That is a summary of what happens at this stage. In addition, the program also checks to make sure that the value is within the range of 12 to 15. If the value is not within the range of 12 to 15, then this step will repeat itself until a value falls within the range. The circuit will be re-executed, then re-evaluated. Now, let's dig deeper.
+## Step 2: Password Length (12 to 15 Characters) is Determined with 2-Qubit Quantum Circuit
+This is where the program starts to metaphorically dip its toes into quantum computing concepts. A quantum circuit is created, the circuit is simulated once, a binary string comes out of it, the binary is converted into a regular number, the number is added by 12 (for reasons we will cover in later in this step) and the regular number is used as the length of the password. That is a summary of what happens at this stage.
 
-**Drawing of the 5-Qubit Quantum Circuit:**
+**Drawing of the 2-Qubit Quantum Circuit:**
 
 ![image](assets/screenshot(4).png)
 
@@ -45,27 +45,39 @@ This drawing may look strange or complicated to most of you, but I will break th
 
 **"What does this drawing represent?"**
 
--This is an accurate drawing of the 5-qubit quantum circuit that determines the length of the password that is displayed to the user.
+-This is an accurate drawing of the 2-qubit quantum circuit that determines the length of the password that is displayed to the user.
 
 **"What is the purpose of using this circuit in relation to the overall program?"**
 
--The purpose of using this circuit is to get a randomized length between 1 to 31 (with values ranging only from 12 to 15 being valid) for the password. The circuit outputs a series of random 0's and 1's, as a single 5-digit binary string (I.E. 01100), then that binary string is translated into a regular number (I.E. 01100 -> 12). Using a quantum circuit for this instance is no different from using `import random` in functionality.
+-The purpose of using this circuit is to get a randomized number between 0 and 3, so we can then add 12 to it to get the length for the password. The circuit outputs a series of random 0's and 1's, as a single 2-digit binary string (I.E. 01), then that binary string is translated into a regular number (I.E. 01 -> 1), and then 12 is added to that regular number to get a length for the password (I.E. 1 + 12 = 13). Using a quantum circuit for this instance is no different from using `import random` for generating numbers randomly between 0 and 3 in functionality.
 
 **"What is a Qubit?"**
 
 -In order to understand what a qubit is, I feel like it is important to understand, or at least review, what a classical bit is. A bit, or binary digit, is the foundational building block of modern computers. It represents one of two values, 0 or 1. The closest real world explanation to a bit is a light switch. A light switch is either turned on (1) or turned off (0). A qubit is just like a bit, it is the foundational building block of modern quantum computers. It can represent 0 or 1, but the major difference is unlike a classical bit, a qubit can represent both 0 and 1 simultaneously. Without getting too complicated, this represents the quantum mechanical concept of superposition. Don't worry about superposition for now, we will get to that concept later. For now, just know that qubits are the foundation for quantum computing.
 
-**"What do the q_0..q_4, the 'H', the 'M', and the 'c: 5/' mean? What do they represent?"**
+**"What do the q_0..q_1, the 'H', the 'M', and the 'c: 2/' mean? What do they represent?"**
 
--On the left side, the values ranging from q_0 to q_4 represent each of the 5 qubits in this 5-qubit circuit. It is also important to understand that the "q_" values are completely different from the "c: 5/". I will explain what "c: 5/" represents later in this answer.
+-On the left side, the values of q_0 and q_1 represent each of the 2 qubits in this 2-qubit circuit. It is also important to understand that the "q_" values are completely different from the "c: 2/". I will explain what "c: 2/" represents later in this answer.
 
 -The 'H' represents a Hadamard gate. In Quantum terms, a Hadamard gate puts a qubit into a state of equal superposition. In regular terms, a qubit is essentially put into a randomized 50/50 state of either 0 or 1. We do not know if the qubit is 0 or 1 for certain, unless we specifically measure the qubit, then we will find out what its state really is. Think of it like a coin flip. When a coin is in the air, we do not know if it will be heads or tails, but when it lands, we will find out whether it is heads or tails.
 
 -The 'M' represents measurement. In Quantum terms, measurement collapses a qubit's superposition into a definite outcome. In regular terms, we find out what a qubit's state actually is, then we store the results.
 
--The 'c: 5/' represents the classical register that stores the measurement results. Once the qubits are measured, their individual results are transfered into the register. The results are then combined into one binary string, and then the binary string is returned to the program.
+-The 'c: 2/' represents the classical register that stores the measurement results. Once the qubits are measured, their individual results are transfered into the register. The results are then combined into one binary string, and then the binary string is returned to the program.
 
--If we put these concepts together, then when the circuit is executed, for each of the 5 digits in the 5-qubit circuit, either a 0 or 1 is generated, all smaller outcomes are combined into one 5-digit number, then that number is returned to the program.
+-If we put these concepts together, then when the circuit is executed, for each of the 2 digits in the 2-qubit circuit, either a 0 or 1 is generated, all smaller outcomes are combined into one 2-digit number, then that number is returned to the program.
+
+### **"Why do we add 12 after the circuit's execution?"**
+-This question is the elephant in the room. Why do we exactly add 12 after the circuit gets executed every single time? I made this answer to the question its own individual section within this step, but please, DO. NOT. BE. INTIMIDATED. The answer needs more explanation compared to the previous answers, but compared to the last couple concepts, the reasoning behind this design choice is easier to understand. All it needs is more explanation. Once you see the pattern, the reasoning will make sense.
+
+-Originally, my design for this project had a 5-qubit circuit (arguably, it could have been a 4-qubit circuit) instead of a 2-qubit circuit for this step. The 5-qubit circuit was not different functionally from the 2-qubit circuit, it still had the same hadamard gates and measurements, it was just 5-qubits instead of 2-qubits, and no addition of 12 was required. With the help from one of my friends (thank you, Hope!), I was able to observe a pattern in the original 5-qubit circuit results that led me to turn the 5-qubit circuit into a 2-qubit circuit.
+
+**Drawing of Binary Conversions from 12 to 15:**
+![image](assets/screenshot(6).png)
+
+-The image above shows the valid password lengths of 12 to 15 in binary. One pattern that I want you to notice, that I also illustrate in the image above, is the first three digits of each binary string. Every binary string in the image above starts with "011". If the binary strings that we are looking for will always start with "011", then there is no point in randomizing them. There is no point in having a 5-qubit circuit that randomizes every bit in a 5-bit binary string if the first three bits have to always be "011". Therefore, we have a 2-qubit circuit that randomizes the only 2-bits that need to change.
+
+-When the 2-qubit circuit is executed, we get a number between 0 and 3 in binary. To account for the "011" that should be in the final number, we simply add 12 (which is '01100' in binary). Although this approach may seem a little bit unnecessary or overcomplicated, it is more optimized and efficient compared to the original 5-qubit circuit implementation. 
 
 ## Step 3: A 7-Qubit Quantum Circuit Generates a Binary String, Which is Later Converted to a Regular Number
 This step is really similar to the previous step in functionality, but completely different in purpose. A quantum circuit is created, the circuit is simulated once, a binary string comes out of it, the binary is converted into a regular number, and then the regular number will be used in the next step to generate an individual character in the password. The program also validates that the generated number is within the range of 48 to 125. If the value is not in the given range, then this step will repeat itself until a value is within the range. If you understood what happened last step, then you will completely understand this step. The only difference between this step and the previous step is that the quantum circuit in this step works with a couple more qubits, that's it. Now, let's dig deeper.
