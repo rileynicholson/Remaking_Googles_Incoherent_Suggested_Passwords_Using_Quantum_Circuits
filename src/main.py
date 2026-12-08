@@ -10,10 +10,10 @@ def run() -> None:
     simulator = initialize_simulator()
 
     # Generates a random length for the password using a quantum circuit.
-    lengthCircuit = initialize_circuit(5)
+    lengthCircuit = initialize_circuit(2)
     
     while True:
-        randomLoop = int(next(iter(use_circuit(lengthCircuit, simulator))), 2)
+        randomLoop = int(next(iter(use_circuit(lengthCircuit, simulator))), 2) + 12
 
         if (randomLoop >= 12 and randomLoop <= 15):
             break
@@ -37,11 +37,10 @@ def run() -> None:
             charac = chr(numeric)
             password += charac
             totalValues += 1
-
-    print(password)
     
+    print(password)
+
 
 if __name__ == "__main__":
     """Confirms that the file is directly ran."""
     run()
-
