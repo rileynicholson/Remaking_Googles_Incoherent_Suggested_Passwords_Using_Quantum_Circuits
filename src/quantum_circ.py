@@ -22,6 +22,7 @@ def initialize_circuit(n: int) -> QuantumCircuit:
     for i in range(n):
         circuit.measure(i, i)
         
+    print(circuit.draw())
     return circuit
 
 def initialize_simulator() -> AerSimulator:
